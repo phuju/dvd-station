@@ -4334,7 +4334,7 @@
     (property "Value" "RESET" (at 444.5 143.74 0) (effects (font (size 1.27 1.27))))
     (property
       "Footprint"
-      "Button_Switch_SMD:SW_SPST_TL3342"
+      "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
       (at 444.5 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
@@ -4377,7 +4377,7 @@
     (property "Value" "BOOT" (at 477.52 143.74 0) (effects (font (size 1.27 1.27))))
     (property
       "Footprint"
-      "Button_Switch_SMD:SW_SPST_TL3342"
+      "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
       (at 477.52 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
@@ -4588,7 +4588,7 @@
     (dnp no)
     (uuid "38a746db-38d9-5fc7-86ab-6ad06fd20abd")
     (property "Reference" "R10" (at 88.9 108.72 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "22.1k" (at 88.9 114.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "22k" (at 88.9 114.8 0) (effects (font (size 1.27 1.27))))
     (property
       "Footprint"
       "Resistor_SMD:R_0603_1608Metric"
@@ -4631,7 +4631,7 @@
     (dnp no)
     (uuid "babd4625-743c-5f50-b798-ba12346688de")
     (property "Reference" "R11" (at 132.08 108.72 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "47.5k" (at 132.08 114.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "47k" (at 132.08 114.8 0) (effects (font (size 1.27 1.27))))
     (property
       "Footprint"
       "Resistor_SMD:R_0603_1608Metric"

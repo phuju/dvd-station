@@ -36,8 +36,9 @@ mkdir -p fab
 rm -f fab/*
 $KI pcb export gerbers --layers F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts -o fab/ $N.kicad_pcb
 $KI pcb export drill --format excellon --excellon-separate-th -o fab/ $N.kicad_pcb
-$KI pcb export pos --format csv --units mm --side both -o fab/$N-pos.csv $N.kicad_pcb
+$KI pcb export pos --format csv --units mm --side both --smd-only -o fab/$N-pos.csv $N.kicad_pcb
 $KI sch export bom --fields "Reference,Value,Footprint,\${QUANTITY}" --labels "Designator,Value,Footprint,Qty" \
     --group-by "Value,Footprint" --exclude-dnp -o fab/$N-bom.csv $N.kicad_sch
+python3 jlc.py
 (cd fab && rm -f ../$N-gerbers.zip && zip -q ../$N-gerbers.zip *.g* *.drl)
 echo "done: $N-gerbers.zip, fab/$N-bom.csv, fab/$N-pos.csv"

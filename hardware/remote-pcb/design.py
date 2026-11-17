@@ -84,15 +84,15 @@ C("C8", "100nF", "+3V3", "GND", "mcu")
 R("R8", "10k", "+3V3", "EN", "mcu")
 C("C9", "1uF", "EN", "GND", "mcu")
 R("R9", "10k", "+3V3", "BOOT", "mcu")
-part("SW5", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "EN", "2": "GND"}, "mcu")
-part("SW6", "Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BOOT", "2": "GND"}, "mcu")
+part("SW5", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", {"1": "EN", "2": "GND"}, "mcu")
+part("SW6", "Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", {"1": "BOOT", "2": "GND"}, "mcu")
 
 # ---- USB-serial (CP2102N, self-powered from 3V3; VBUS sensed via divider) --------
 part("U4", "Interface_USB:CP2102N-Axx-xQFN24", "CP2102N-A02-GQFN24", "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
      {"2": "GND", "25": "GND", "3": "USB_DP", "4": "USB_DN", "5": "+3V3", "6": "+3V3", "7": "+3V3",
       "8": "VBUS_SENSE", "9": "CP_RST", "20": "ESP_TX", "21": "ESP_RX", "19": "RTS", "23": "DTR"}, "usbserial")
-R("R10", "22.1k", "VBUS", "VBUS_SENSE", "usbserial")
-R("R11", "47.5k", "VBUS_SENSE", "GND", "usbserial")
+R("R10", "22k", "VBUS", "VBUS_SENSE", "usbserial")  # 22k/47k: 5 V -> 3.4 V, JLCPCB Basic parts
+R("R11", "47k", "VBUS_SENSE", "GND", "usbserial")
 R("R12", "1k", "+3V3", "CP_RST", "usbserial")
 C("C10", "1uF", "+3V3", "GND", "usbserial")
 C("C11", "100nF", "+3V3", "GND", "usbserial")
