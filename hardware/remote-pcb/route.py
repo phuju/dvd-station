@@ -1,16 +1,18 @@
-"""Specctra round trip for Freerouting: `route.py export` writes the .dsn, `route.py import`
+"""Specctra round trip for Freerouting (run from the board folder): `route.py export` writes the .dsn, `route.py import`
 reads the .ses back, adds the ground pours and saves the board.
 Run inside KiCad's Python (flatpak run --command=python3 org.kicad.KiCad route.py ...).
 """
+import os
 import sys
 from pathlib import Path
 
 import pcbnew
 
-HERE = Path(__file__).resolve().parent
-PCB = HERE / "discstation-remote.kicad_pcb"
-DSN = HERE / "discstation-remote.dsn"
-SES = HERE / "discstation-remote.ses"
+sys.path.insert(0, os.getcwd())  # run from the board's folder; its design.py names the project
+import design  # noqa: E402
+
+N = getattr(design, "PROJECT", "discstation-remote")
+PCB, DSN, SES = (Path.cwd() / f"{N}.{ext}" for ext in ("kicad_pcb", "dsn", "ses"))
 OX, OY, W, H = 100.0, 100.0, 72.0, 64.0
 
 

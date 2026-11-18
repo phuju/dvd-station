@@ -1,21 +1,24 @@
 """Add the silkscreen art and the GND/3V3 test pads to the routed board.
 
 Run inside KiCad's Python after prep_art.py and make_testpads.py:
-    flatpak run --command=python3 org.kicad.KiCad art/add_art.py
-Edits discstation-remote.kicad_pcb in place (no re-placement or re-routing).
+    flatpak run --command=python3 org.kicad.KiCad art/add_art.py [board.kicad_pcb] [x0,y0,x1,y1 ...]
+Edits the board in place (default: r1's discstation-remote.kicad_pcb; no re-placement or
+re-routing). Extra x0,y0,x1,y1 rectangles (board mm) are kept free of test pads.
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 import pcbnew
 
 HERE = Path(__file__).resolve().parent
-PCB = HERE.parent / "discstation-remote.kicad_pcb"
+PCB = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "discstation-remote.kicad_pcb"
 LIB = str(HERE.parent / "discstation.pretty")
 OX, OY, W, H = 100.0, 100.0, 72.0, 64.0
 ART_KEEP = [(38.5, 55.5, 66.6, 63.6), (47.5, 51.5, 65.5, 63.6),  # front disc+text, back eye (mm)
             (36.0, 4.0, 65.5, 35.0)]  # under the OLED module: a front pad there is unreachable
+ART_KEEP += [tuple(float(v) for v in a.split(",")) for a in sys.argv[2:]]
 ANTENNA = (65.3, 9.5, W, 28.5)
 mm, I = pcbnew.FromMM, pcbnew.ToMM
 
@@ -178,8 +181,14 @@ def add_art(board):
 def main():
     board = pcbnew.LoadBoard(str(PCB))
     assert not board.FindFootprintByReference("TP1"), "test pads already added"
+    for fp in board.GetFootprints():  # mounting-hole and eye-LED labels would sit on the art
+        if fp.GetReference().startswith("H") or fp.GetReference() == "D4":
+            fp.Reference().SetVisible(False)
     place_testpads(board)
     add_art(board)
+    d4 = board.FindFootprintByReference("D4")  # the eye drawing is the LED's marking
+    for g in [g for g in d4.GraphicalItems() if g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)]:
+        d4.Remove(g)  # last: KiCad's Python bindings misbehave on calls after a Remove
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(str(PCB))
     print("saved", PCB.name)

@@ -5,9 +5,14 @@ fab/discstation-remote-bom-jlcpcb.csv: Comment, Designator, Footprint, LCSC Part
 Only surface-mount parts (what JLCPCB places); through-hole parts are hand-soldered.
 """
 import csv
+import os
+import sys
 from pathlib import Path
 
-FAB = Path(__file__).resolve().parent / "fab"
+sys.path.insert(0, os.getcwd())  # run from the board's folder
+import design  # noqa: E402
+
+FAB = Path.cwd() / "fab"
 
 # LCSC part numbers, checked against lcsc.com / JLCPCB's own match (Nov 2026). Key = BOM value
 # (LEDs match on the part name at the start of the value).
@@ -27,7 +32,7 @@ def lcsc_for(value):
     return LCSC.get(value) or next((c for k, c in LCSC.items() if value.startswith(k)), "")
 
 
-N = "discstation-remote"
+N = getattr(design, "PROJECT", "discstation-remote")
 
 
 def main():
@@ -54,7 +59,12 @@ def main():
                 assert part, f"no LCSC part for {b['Value']} ({b['Designator']})"
                 w.writerow([b["Value"], ",".join(refs), b["Footprint"].split(":")[-1], part])
                 rows += 1
-    print(f"JLCPCB CPL: {len(pos)} parts, BOM: {rows} lines -> fab/{N}-cpl-jlcpcb.csv, fab/{N}-bom-jlcpcb.csv")
+    with open(FAB / f"{N}-shopping-list.csv", "w", newline="") as f:  # for building by hand
+        w = csv.writer(f)
+        w.writerow(["Value", "Qty", "Designators", "Footprint", "LCSC Part #"])
+        for b in bom:
+            w.writerow([b["Value"], b["Qty"], b["Designator"], b["Footprint"].split(":")[-1], lcsc_for(b["Value"])])
+    print(f"JLCPCB CPL: {len(pos)} parts, BOM: {rows} lines -> fab/{N}-cpl-jlcpcb.csv, fab/{N}-bom-jlcpcb.csv, fab/{N}-shopping-list.csv")
 
 
 def expand_refs(field):
